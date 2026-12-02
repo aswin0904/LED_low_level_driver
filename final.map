@@ -1,0 +1,150 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000008000000 0x0000000000100000 xr
+SRAM             0x0000000020000000 0x0000000000020000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD main.o
+LOAD led.o
+LOAD stm32_startup.o
+LOAD /usr/lib/gcc/arm-none-eabi/10.3.1/../../../arm-none-eabi/lib/libc.a
+LOAD /usr/lib/gcc/arm-none-eabi/10.3.1/libgcc.a
+
+.text           0x0000000008000000      0x25c
+ *(.isr_vector)
+ .isr_vector    0x0000000008000000       0xec stm32_startup.o
+                0x0000000008000000                vectors
+ *(.text)
+ .text          0x00000000080000ec       0x28 main.o
+                0x00000000080000ec                main
+ .text          0x0000000008000114       0xbc led.o
+                0x0000000008000114                delay
+                0x000000000800013e                led_init_all
+                0x0000000008000178                led_on
+                0x00000000080001a4                led_off
+ .text          0x00000000080001d0       0x8c stm32_startup.o
+                0x00000000080001d0                EXTI2_IRQHandler
+                0x00000000080001d0                DebugMon_Handler
+                0x00000000080001d0                TIM1_CC_IRQHandler
+                0x00000000080001d0                HardFault_Handler
+                0x00000000080001d0                SysTick_Handler
+                0x00000000080001d0                PVD_IRQHandler
+                0x00000000080001d0                PendSV_Handler
+                0x00000000080001d0                NMI_Handler
+                0x00000000080001d0                EXTI3_IRQHandler
+                0x00000000080001d0                EXTI0_IRQHandler
+                0x00000000080001d0                I2C2_EV_IRQHandler
+                0x00000000080001d0                UsageFault_Handler
+                0x00000000080001d0                ADC1_2_IRQHandler
+                0x00000000080001d0                SPI1_IRQHandler
+                0x00000000080001d0                TAMPER_IRQHandler
+                0x00000000080001d0                DMA1_Channel4_IRQHandler
+                0x00000000080001d0                USART3_IRQHandler
+                0x00000000080001d0                RTC_IRQHandler
+                0x00000000080001d0                DMA1_Channel7_IRQHandler
+                0x00000000080001d0                CAN1_RX1_IRQHandler
+                0x00000000080001d0                TIM4_IRQHandler
+                0x00000000080001d0                I2C1_EV_IRQHandler
+                0x00000000080001d0                DMA1_Channel6_IRQHandler
+                0x00000000080001d0                TIM3_IRQHandler
+                0x00000000080001d0                RCC_IRQHandler
+                0x00000000080001d0                TIM1_TRG_COM_IRQHandler
+                0x00000000080001d0                DMA1_Channel1_IRQHandler
+                0x00000000080001d0                Default_Handler
+                0x00000000080001d0                EXTI15_10_IRQHandler
+                0x00000000080001d0                EXTI9_5_IRQHandler
+                0x00000000080001d0                SPI2_IRQHandler
+                0x00000000080001d0                MemManage_Handler
+                0x00000000080001d0                SVC_Handler
+                0x00000000080001d0                DMA1_Channel5_IRQHandler
+                0x00000000080001d0                EXTI4_IRQHandler
+                0x00000000080001d0                USB_LP_CAN1_RX0_IRQHandler
+                0x00000000080001d0                USB_HP_CAN1_TX_IRQHandler
+                0x00000000080001d0                DMA1_Channel3_IRQHandler
+                0x00000000080001d0                TIM1_UP_IRQHandler
+                0x00000000080001d0                WWDG_IRQHandler
+                0x00000000080001d0                TIM2_IRQHandler
+                0x00000000080001d0                TIM1_BRK_IRQHandler
+                0x00000000080001d0                EXTI1_IRQHandler
+                0x00000000080001d0                RTCAlarm_IRQHandler
+                0x00000000080001d0                USART2_IRQHandler
+                0x00000000080001d0                I2C2_ER_IRQHandler
+                0x00000000080001d0                DMA1_Channel2_IRQHandler
+                0x00000000080001d0                CAN1_SCE_IRQHandler
+                0x00000000080001d0                FLASH_IRQHandler
+                0x00000000080001d0                BusFault_Handler
+                0x00000000080001d0                USART1_IRQHandler
+                0x00000000080001d0                I2C1_ER_IRQHandler
+                0x00000000080001d0                USBWakeUp_IRQHandler
+                0x00000000080001d6                Reset_Handler
+ *(.text.*)
+ *(.rodata)
+ *(.rodata.*)
+                0x000000000800025c                . = ALIGN (0x4)
+                0x000000000800025c                _etext = .
+
+.glue_7         0x000000000800025c        0x0
+ .glue_7        0x000000000800025c        0x0 linker stubs
+
+.glue_7t        0x000000000800025c        0x0
+ .glue_7t       0x000000000800025c        0x0 linker stubs
+
+.vfp11_veneer   0x000000000800025c        0x0
+ .vfp11_veneer  0x000000000800025c        0x0 linker stubs
+
+.v4_bx          0x000000000800025c        0x0
+ .v4_bx         0x000000000800025c        0x0 linker stubs
+
+.iplt           0x000000000800025c        0x0
+ .iplt          0x000000000800025c        0x0 main.o
+
+.rel.dyn        0x000000000800025c        0x0
+ .rel.iplt      0x000000000800025c        0x0 main.o
+
+.data           0x0000000020000000        0x0 load address 0x000000000800025c
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 main.o
+ .data          0x0000000020000000        0x0 led.o
+ .data          0x0000000020000000        0x0 stm32_startup.o
+ *(.data.*)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _edata = .
+                0x000000000800025c                _la_data = LOADADDR (.data)
+
+.igot.plt       0x0000000020000000        0x0 load address 0x000000000800025c
+ .igot.plt      0x0000000020000000        0x0 main.o
+
+.bss            0x0000000020000000        0x0 load address 0x000000000800025c
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sbss = .
+ *(.bss)
+ .bss           0x0000000020000000        0x0 main.o
+ .bss           0x0000000020000000        0x0 led.o
+ .bss           0x0000000020000000        0x0 stm32_startup.o
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _ebss = .
+OUTPUT(final.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 main.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 led.o
+ .comment       0x0000000000000033       0x34 stm32_startup.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d main.o
+ .ARM.attributes
+                0x000000000000002d       0x2d led.o
+ .ARM.attributes
+                0x000000000000005a       0x2d stm32_startup.o
